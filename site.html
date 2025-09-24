@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quadratic Equations — Introduction</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --glass:rgba(255,255,255,0.04);
+      --muted:#98a0b3; --accent1:#7dd3fc; --accent2:#60a5fa; --accent3:#a78bfa;
+      --radius:14px; --maxw:920px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#071021 0%, #071428 100%);color:#e6eef8;min-height:100vh}
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:20px}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:#012033;font-weight:800;font-size:22px;box-shadow:0 10px 30px rgba(2,32,58,0.6)}
+    h1{margin:0;font-size:26px}
+    p.lead{color:var(--muted);margin-top:6px}
+
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:18px;box-shadow:0 8px 28px rgba(2,8,23,0.6);}
+    .theory h2{margin-top:6px}
+    .muted{color:var(--muted)}
+
+    .example{background:var(--glass);padding:12px;border-radius:12px;margin:10px 0;color:#eaf6ff}
+    ul.clean{margin:8px 0 0 18px;color:var(--muted)}
+
+    /* interactive styles */
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    input[type=number], input[type=text], select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:10px;color:inherit;min-width:100px}
+    button{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;padding:10px 14px;border-radius:10px;color:#02203a;font-weight:700;cursor:pointer;box-shadow:0 10px 28px rgba(3,60,124,0.12);transition:transform .12s ease}
+    button:hover{transform:translateY(-3px)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--accent1);box-shadow:none}
+
+    .quiz .q{margin-bottom:12px}
+    .options{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+    .option{background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;border:1px solid transparent;cursor:pointer}
+    .option:hover{border-color:rgba(255,255,255,0.04)}
+    .selected{background:linear-gradient(90deg, rgba(125,211,252,0.12), rgba(96,165,250,0.08));}
+    .result{margin-top:10px;color:var(--muted);font-weight:600}
+
+    /* random generator */
+    .equation-box{display:flex;align-items:center;gap:12px;justify-content:space-between}
+    .equation{font-size:20px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px 14px;border-radius:10px}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    @media(max-width:980px){.grid{grid-template-columns:1fr;}.wrap{padding:14px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Q²</div>
+      <div>
+        <h1>Quadratic Equations — Introduction</h1>
+        <p class="lead">Focused theory: definition, coefficients, reduced/not reduced, incomplete quadratics. Includes compact interactive tasks for platform embedding.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card theory">
+        <h2>Definition</h2>
+        <p>A <strong>quadratic equation</strong> is an equation of the form <code>ax² + bx + c = 0</code>, where <em>a</em>, <em>b</em>, <em>c</em> are numbers and <strong>a ≠ 0</strong>.</p>
+
+        <h3>Coefficients — how to identify</h3>
+        <p>In <code>ax² + bx + c = 0</code>:</p>
+        <ul class="clean">
+          <li><strong>a</strong> (leading coefficient) multiplies <code>x²</code>. If <code>a = 0</code> the equation is no longer quadratic.</li>
+          <li><strong>b</strong> multiplies <code>x</code>.</li>
+          <li><strong>c</strong> is the constant term (free term).</li>
+        </ul>
+        <div class="example"><strong>Example:</strong> In <code>2x² − 5x + 3 = 0</code> we have <em>a=2</em>, <em>b=−5</em>, <em>c=3</em>.</div>
+
+        <h3>Reduced vs Not Reduced</h3>
+        <p class="muted">A quadratic is called <strong>reduced</strong> when <code>a = 1</code>. If <code>a ≠ 1</code> it is <strong>not reduced</strong>.</p>
+        <div class="example">Reduced: <code>x² + 4x + 3 = 0</code> — <em>a=1</em>.<br>Not reduced: <code>3x² + x − 2 = 0</code> — <em>a=3</em>.</div>
+
+        <h3>Incomplete quadratic equations</h3>
+        <p class="muted">If one or two coefficients among <code>b</code> and <code>c</code> are zero, the equation is called <strong>incomplete</strong>. Types:</p>
+        <ul class="clean">
+          <li><code>ax² + bx = 0</code> (c = 0)</li>
+          <li><code>ax² + c = 0</code> (b = 0)</li>
+          <li><code>ax² = 0</code> (b = 0 and c = 0)</li>
+        </ul>
+        <div class="example">Examples: <code>2x² = 0</code> (incomplete), <code>x² + 5x = 0</code> (incomplete).</div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+        <p class="small">This page contains short interactive exercises below — designed to fit inside an LMS content block. All interactions are keyboard-friendly.</p>
+
+        <!-- Simple practice set -->
+        <div style="margin-top:12px">
+          <h3>Quick checks</h3>
+          <div class="controls" style="margin-top:8px">
+            <label class="small">Enter an equation (example: 2x^2-3x+1=0)<br><input type="text" id="inputEq" placeholder="type equation..." aria-label="Equation input"></label>
+            <button id="parseBtn">Parse coefficients</button>
+            <button id="clearBtn" class="ghost">Clear</button>
+          </div>
+          <div id="parseOut" class="result">Parsed coefficients will appear here.</div>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px 0">Interactive Tasks</h3>
+
+        <!-- Task 1: identify coefficients from random equation -->
+        <div style="margin-bottom:12px">
+          <strong>Task A — Identify coefficients</strong>
+          <div class="equation-box" style="margin-top:8px">
+            <div class="equation" id="randEq">—</div>
+            <div style="display:flex;gap:6px;">
+              <button id="newEq">New</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <input type="text" id="ra" placeholder="a"> <input type="text" id="rb" placeholder="b"> <input type="text" id="rc" placeholder="c">
+            <button id="checkABC">Check</button>
+          </div>
+          <div id="taskAout" class="result"></div>
+        </div>
+
+        <!-- Task B: reduced / not reduced -->
+        <div style="margin-bottom:12px">
+          <strong>Task B — Reduced or Not</strong>
+          <div style="margin-top:8px" class="small">Equation: <span id="bnEq">x² + 4x + 2 = 0</span></div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="opt" data-val="reduced">Reduced</button>
+            <button class="opt" data-val="not">Not reduced</button>
+          </div>
+          <div id="taskBout" class="result"></div>
+        </div>
+
+        <!-- Task C: identify incomplete -->
+        <div style="margin-bottom:12px">
+          <strong>Task C — Incomplete?</strong>
+          <div style="margin-top:8px" class="small">Choose the incomplete equation:</div>
+          <select id="incompSelect" style="margin-top:8px">
+            <option value="">--choose--</option>
+            <option value="1">x² + 5x + 6 = 0</option>
+            <option value="2">2x² = 0</option>
+            <option value="3">x² + 4 = 0</option>
+          </select>
+          <div id="taskCout" class="result"></div>
+        </div>
+
+        <!-- Task D: multiple quick questions -->
+        <div>
+          <strong>Mini-quiz</strong>
+          <div class="small" style="margin-top:8px">Three short questions. Press Check to get feedback.</div>
+          <div style="margin-top:8px">
+            <div class="small">1) a in 3x²+7x-5= ? <input type="text" id="m1" style="width:60px"></div>
+            <div class="small" style="margin-top:6px">2) Is x²+4x+2 reduced? <select id="m2"><option value="">--</option><option value="reduced">Reduced</option><option value="not">Not reduced</option></select></div>
+            <div class="small" style="margin-top:6px">3) Which is incomplete? <select id="m3"><option value="">--</option><option value="2x2">x²+5x+6</option><option value="2x0">2x²</option><option value="x2c">x²+4</option></select></div>
+            <button id="checkMini" style="margin-top:10px">Check</button>
+            <div id="miniOut" class="result"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>Tip: use the "New" button in Task A for random practice. The content is compact for LMS embedding. If you want, I can export a standalone HTML file.</footer>
+  </div>
+
+<script>
+  // small utilities
+  function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+  function formatTerm(coef,power){
+    if (coef === 0) return '';
+    let s = (coef === 1 && power>0) ? '' : (coef === -1 && power>0 ? '-' : coef);
+    if (power===2) return s + 'x²';
+    if (power===1) return s + 'x';
+    return String(s);
+  }
+
+  // Parser for simple forms like 2x^2-3x+1=0 or  x^2+5x+6=0
+  function parseEquation(str){
+    // normalize
+    str = str.replace(/\^/g,'').replace(/\s+/g,'').replace(/=0$/,'');
+    // ensure signs for split
+    str = str.replace(/-/g,'+-');
+    if (str[0]==='+') str = str.slice(1);
+    const parts = str.split('+').filter(Boolean);
+    let a=0,b=0,c=0;
+    parts.forEach(p=>{
+      if (p.includes('x2') || p.includes('x²') || p.includes('x2')){
+        let coef = p.replace(/x2|x²|x2/g,''); if (coef==='') coef='1'; if (coef==='-') coef='-1'; a += parseFloat(coef);
+      } else if (p.includes('x')){
+        let coef = p.replace(/x/g,''); if (coef==='') coef='1'; if (coef==='-') coef='-1'; b += parseFloat(coef);
+      } else {
+        c += parseFloat(p);
+      }
+    });
+    return {a,b,c};
+  }
+
+  // Task A: random equation generation and check
+  const randEqEl = document.getElementById('randEq');
+  function genRandomEq(){
+    let a=0; while (a===0) a = randInt(-9,9);
+    const b = randInt(-9,9);
+    const c = randInt(-9,9);
+    // build readable string
+    const terms = [];
+    if (a!==0) terms.push(formatTerm(a,2));
+    if (b!==0) terms.push((b>0 && terms.length? '+'+formatTerm(b,1): formatTerm(b,1)));
+    if (c!==0) terms.push((c>0 && terms.length? '+'+c: String(c)));
+    const eq = terms.join('') + ' = 0';
+    randEqEl.textContent = eq;
+    randEqEl.dataset.a = a; randEqEl.dataset.b = b; randEqEl.dataset.c = c;
+  }
+  document.getElementById('newEq').addEventListener('click', ()=>{ genRandomEq(); document.getElementById('ra').value=''; document.getElementById('rb').value=''; document.getElementById('rc').value=''; document.getElementById('taskAout').textContent=''; });
+  // initial
+  genRandomEq();
+
+  document.getElementById('checkABC').addEventListener('click', ()=>{
+    const aExp = Number(randEqEl.dataset.a); const bExp = Number(randEqEl.dataset.b); const cExp = Number(randEqEl.dataset.c);
+    const aIn = Number(document.getElementById('ra').value);
+    const bIn = Number(document.getElementById('rb').value);
+    const cIn = Number(document.getElementById('rc').value);
+    let correct = 0;
+    if (!isNaN(aIn) && aIn===aExp) correct++; if (!isNaN(bIn) && bIn===bExp) correct++; if (!isNaN(cIn) && cIn===cExp) correct++;
+    document.getElementById('taskAout').textContent = `You identified ${correct}/3 coefficients.`;
+  });
+
+  // Parse button
+  document.getElementById('parseBtn').addEventListener('click', ()=>{
+    const val = document.getElementById('inputEq').value.trim(); if (!val){ document.getElementById('parseOut').textContent='Type an equation first.'; return; }
+    try{ const p = parseEquation(val); document.getElementById('parseOut').textContent=`a = ${p.a}, b = ${p.b}, c = ${p.c}`; }
+    catch(e){ document.getElementById('parseOut').textContent='Could not parse. Use forms like 2x^2-3x+1=0.'; }
+  });
+  document.getElementById('clearBtn').addEventListener('click', ()=>{ document.getElementById('inputEq').value=''; document.getElementById('parseOut').textContent=''; });
+
+  // Task B
+  document.querySelectorAll('.opt').forEach(btn=>{ btn.addEventListener('click', (e)=>{
+    const val = e.currentTarget.dataset.val; const eqText = document.getElementById('bnEq').textContent; const p = parseEquation(eqText.replace(/\s/g,''));
+    const correct = (p.a===1) ? 'reduced' : 'not';
+    document.getElementById('taskBout').textContent = (val===correct) ? 'Correct — well done.' : `Not correct. Here a = ${p.a}.`;
+  })});
+
+  // Task C
+  document.getElementById('incompSelect').addEventListener('change', ()=>{
+    const v = document.getElementById('incompSelect').value; const out = document.getElementById('taskCout');
+    if (!v){ out.textContent='Choose an option.'; return; }
+    if (v==='2') out.textContent='Correct — 2x² = 0 is incomplete (b=0, c=0).'; else out.textContent='Not incomplete.';
+  });
+
+  // Mini quiz
+  document.getElementById('checkMini').addEventListener('click', ()=>{
+    let sc=0;
+    if (Number(document.getElementById('m1').value)===3) sc++;
+    if (document.getElementById('m2').value==='reduced') sc++;
+    if (document.getElementById('m3').value==='2x0') sc++;
+    document.getElementById('miniOut').textContent = `Score: ${sc}/3`;
+  });
+
+</script>
+</body>
+</html>
